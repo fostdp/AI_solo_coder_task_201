@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共享雨伞 - 社区借还服务</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>☂️ 共享雨伞</h1>
+            <div class="user-info">
+                <span>用户ID: </span>
+                <input type="text" id="userIdInput" value="USER001" readonly>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="map-section">
+                <div id="map"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="marker-green"></span> 可用充足
+                    </div>
+                    <div class="legend-item">
+                        <span class="marker-yellow"></span> 可用较少
+                    </div>
+                    <div class="legend-item">
+                        <span class="marker-red"></span> 无可用
+                    </div>
+                </div>
+            </div>
+
+            <aside class="info-panel">
+                <div class="current-rental" id="currentRentalSection" style="display: none;">
+                    <h3>🔴 当前租用中</h3>
+                    <div class="rental-card active" id="currentRentalCard">
+                    </div>
+                    <button class="btn btn-primary btn-full" id="returnBtn">选择归还伞桩</button>
+                </div>
+
+                <div class="station-info" id="stationInfoSection">
+                    <h3>📍 伞桩信息</h3>
+                    <div class="station-card" id="stationCard">
+                        <p class="hint">点击地图上的伞桩查看详情</p>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button class="btn btn-primary" id="borrowBtn" disabled>扫码借伞</button>
+                    <button class="btn btn-secondary" id="viewHistoryBtn">查看借还记录</button>
+                </div>
+
+                <div class="stations-list">
+                    <h3>🏪 所有伞桩</h3>
+                    <div class="station-list-container" id="stationsList">
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <div class="modal" id="qrModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📱 模拟扫码借伞</h3>
+                <button class="close-btn" id="closeQrModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-scanner">
+                    <div class="qr-frame">
+                        <div class="scan-line"></div>
+                    </div>
+                    <p>扫描伞桩二维码...</p>
+                </div>
+                <div class="qr-info">
+                    <p>正在扫描伞桩: <strong id="qrStationName"></strong></p>
+                    <p>可用雨伞: <span id="qrAvailable">把</span></p>
+                </div>
+                <div class="qr-actions">
+                    <button class="btn btn-primary" id="confirmBorrowBtn">确认借伞</button>
+                    <button class="btn btn-secondary" id="cancelBorrowBtn">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="returnModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📍 选择归还伞桩</h3>
+                <button class="close-btn" id="closeReturnModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-hint">您可以归还到任意伞桩：</p>
+                <div class="return-stations-list" id="returnStationsList">
+                </div>
+                <div class="qr-actions">
+                    <button class="btn btn-secondary btn-full" id="cancelReturnBtn">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="historyModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📋 借还记录</h3>
+                <button class="close-btn" id="closeHistoryModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="history-list" id="historyList">
+                    <p class="hint">暂无记录</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" style="display: none;"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
